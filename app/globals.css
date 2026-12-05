@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/**
+ * Système multi-design du template NOVA Studio.
+ * Deux directions artistiques complètes commutables en direct :
+ * - "editorial" : Lumineux architectural (Porcelaine, Ardoise, Pétrole, titres Serif)
+ * - "nocturne"  : Sombre immersif (Obsidian, Verre fumé, Émeraude-Glacier, titres Sans géométriques)
+ */
+
+:root,
+[data-design="editorial"] {
+  --brand-bg: #F7F8FA;
+  --brand-surface: #EEF2F6;
+  --brand-card: #FFFFFF;
+  --brand-border: #DCE3EC;
+  --brand-fg: #0F172A;
+  --brand-muted: #475569;
+
+  --brand-accent: #0F766E;
+  --brand-accent-hover: #115E59;
+  --brand-accent-soft: #E6F6F4;
+  --brand-accent-contrast: #FFFFFF;
+
+  --brand-btn-bg: #0F172A;
+  --brand-btn-fg: #F7F8FA;
+  --brand-btn-hover: #0F766E;
+  --brand-btn-hover-fg: #FFFFFF;
+
+  --brand-cta-bg: #0F172A;
+  --brand-cta-border: #1E293B;
+  --brand-cta-fg: #F7F8FA;
+  --brand-cta-muted: #CBD5E1;
+  --brand-cta-eyebrow: #2DD4BF;
+
+  --brand-hero-img-opacity: 0.22;
+  --brand-hero-glow: rgba(15, 118, 110, 0.12);
+  --brand-grid-dot: rgba(15, 23, 42, 0.08);
+  --brand-card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+  --brand-card-hover-shadow: 0 20px 40px -16px rgba(15, 118, 110, 0.18);
+
+  --brand-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brand-font-heading: "Georgia", "Cambria", "Times New Roman", Times, serif;
+}
+
+[data-design="nocturne"] {
+  --brand-bg: #070B14;
+  --brand-surface: #0D1424;
+  --brand-card: #111B2E;
+  --brand-border: #1F2F4A;
+  --brand-fg: #F8FAFC;
+  --brand-muted: #94A3B8;
+
+  --brand-accent: #2DD4BF;
+  --brand-accent-hover: #5EEAD4;
+  --brand-accent-soft: rgba(45, 212, 191, 0.14);
+  --brand-accent-contrast: #070B14;
+
+  --brand-btn-bg: #2DD4BF;
+  --brand-btn-fg: #070B14;
+  --brand-btn-hover: #5EEAD4;
+  --brand-btn-hover-fg: #070B14;
+
+  --brand-cta-bg: #0F1A2E;
+  --brand-cta-border: rgba(45, 212, 191, 0.35);
+  --brand-cta-fg: #F8FAFC;
+  --brand-cta-muted: #CBD5E1;
+  --brand-cta-eyebrow: #5EEAD4;
+
+  --brand-hero-img-opacity: 0.54;
+  --brand-hero-glow: rgba(45, 212, 191, 0.22);
+  --brand-grid-dot: rgba(148, 163, 184, 0.14);
+  --brand-card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --brand-card-hover-shadow: 0 0 38px -8px rgba(45, 212, 191, 0.22);
+
+  --brand-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brand-font-heading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-card: var(--brand-card);
+  --color-brand-border: var(--brand-border);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-muted: var(--brand-muted);
+
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-hover: var(--brand-accent-hover);
+  --color-brand-accent-soft: var(--brand-accent-soft);
+  --color-brand-accent-contrast: var(--brand-accent-contrast);
+
+  --color-brand-btn-bg: var(--brand-btn-bg);
+  --color-brand-btn-fg: var(--brand-btn-fg);
+  --color-brand-btn-hover: var(--brand-btn-hover);
+  --color-brand-btn-hover-fg: var(--brand-btn-hover-fg);
+
+  --color-brand-cta-bg: var(--brand-cta-bg);
+  --color-brand-cta-border: var(--brand-cta-border);
+  --color-brand-cta-fg: var(--brand-cta-fg);
+  --color-brand-cta-muted: var(--brand-cta-muted);
+  --color-brand-cta-eyebrow: var(--brand-cta-eyebrow);
+
+  --font-sans: var(--brand-font-sans);
+  --font-heading: var(--brand-font-heading);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-fg);
+  font-family: var(--brand-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: var(--brand-accent-soft);
+  color: var(--brand-fg);
+}
+
+/* Grille architecturale subtile qui s'adapte automatiquement aux deux designs */
+.brand-dot-grid {
+  background-image: radial-gradient(var(--brand-grid-dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Cartes interactives : ombre papier en Éditorial, halo lumineux en Nocturne */
+.brand-card-interactive {
+  box-shadow: var(--brand-card-shadow);
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.brand-card-interactive:hover {
+  box-shadow: var(--brand-card-hover-shadow);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
